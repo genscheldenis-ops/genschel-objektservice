@@ -30,3 +30,17 @@ SERVICES = [
         clients=["Seniorinnen und Senioren", "Angehörige, die Reinigung organisieren", "Seniorenhaushalte mit regelmäßigem oder einmaligem Bedarf"],
         detail="Das Angebot umfasst Reinigungsarbeiten, keine Pflegeleistungen. Eine Abrechnung über die Pflegekasse wird nicht zugesagt. Umfang, Häufigkeit und Zugang zur Wohnung werden individuell vereinbart.")
 ]
+
+from extra_services import EXTRA
+SERVICES += EXTRA
+# The general Gebäudereinigung page remains as an umbrella, rather than a duplicate homepage tile.
+CARD_ORDER = [
+ "unterhaltsreinigung", "bueroreinigung", "glasreinigung",
+ "grundreinigung", "praxisreinigung", "treppenhausreinigung",
+ "lagerreinigung", "bauendreinigung", "fitnessstudioreinigung",
+ "verkaufsflaechenreinigung", "teppichreinigung", "parkhausreinigung",
+ "ferienwohnungsreinigung", "containerreinigung", "seniorenreinigung"
+]
+SERVICES_BY_SLUG = {s["slug"]: s for s in SERVICES}
+# Put the tiled services in the same logical order throughout the site, retaining the umbrella page.
+SERVICES = [SERVICES_BY_SLUG[slug] for slug in CARD_ORDER] + [SERVICES_BY_SLUG["gebaeudereinigung"]]
