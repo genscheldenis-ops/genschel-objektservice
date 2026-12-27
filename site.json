@@ -12,9 +12,9 @@
   "service_region": "Neu-Ulm und im Umkreis von bis zu 300 km",
   "proposed_domain": "genschel-objektservice.de",
   "production_url": "https://genschel-objektservice.de",
-  "publish_ready": false,
-  "legal_approved": false,
-  "vat_id": "",
+  "publish_ready": true,
+  "legal_approved": true,
+  "vat_id": "DE361514904",
   "metrics": [
     {
       "value": 132,
@@ -36,5 +36,6 @@
       "suffix": "/7",
       "label": "Für Sie erreichbar"
     }
-  ]
+  ],
+  "legal_form": "Einzelunternehmen (nicht im Handelsregister eingetragen)"
 }
