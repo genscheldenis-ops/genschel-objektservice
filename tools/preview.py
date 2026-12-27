@@ -33,10 +33,10 @@ for f in sorted(public.rglob("*.html")):
 home=(public/"index.html").read_text()
 home=re.sub(r'<main id="main">.*?</main>',lambda m:"<main id=\"main\">"+pages["/"]+"</main>",home,flags=re.S)
 home=home.replace('<link rel="icon" type="image/png" href="/assets/favicon.png">','<link rel="icon" type="image/png" href="'+data_url('/assets/favicon.png')+'">')
-home=home.replace('<link rel="stylesheet" href="/assets/styles.css">','<style>'+ (public/"assets/styles.css").read_text() +'</style>')
-home=home.replace('<script defer src="/assets/site.js"></script>','')
+home=home.replace('<link rel="stylesheet" href="/assets/styles-v6.css">','<style>'+ (public/"assets/styles-v6.css").read_text() +'</style>')
+home=home.replace('<script defer src="/assets/site-v6.js"></script>','')
 def js_json(obj):return json.dumps(obj,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
-script='<script>'+ (public/"assets/site.js").read_text() +'</script>'
+script='<script>'+ (public/"assets/site-v6.js").read_text() +'</script>'
 script+='<script>const previewPages='+js_json(pages)+';const previewAssets='+js_json(assets)+';const previewTitles='+js_json(titles)+';'
 script+='''
 let previewPath="/";
