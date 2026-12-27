@@ -1,0 +1,18 @@
+{
+  "name": "Genschel Objektservice",
+  "owner": "Denis Genschel",
+  "street": "Schillerstraße 22",
+  "postal_code": "89231",
+  "city": "Neu-Ulm",
+  "country": "Deutschland",
+  "phone": "01795209683",
+  "phone_display": "0179 5209683",
+  "phone_international": "+491795209683",
+  "email": "projekte@genschel-objektservice.de",
+  "service_region": "Neu-Ulm und im Umkreis von bis zu 300 km",
+  "proposed_domain": "genschel-objektservice.de",
+  "production_url": "",
+  "publish_ready": false,
+  "legal_approved": false,
+  "vat_id": ""
+}

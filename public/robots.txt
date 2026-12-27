@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Entwurf: noindex in allen HTML-Seiten; Sitemap folgt bei Freigabe.
