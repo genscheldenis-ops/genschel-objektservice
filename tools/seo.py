@@ -3,7 +3,7 @@ import json
 from html import escape
 
 HOME_TITLE="Gebäudereinigung Neu-Ulm & Ulm | Genschel Objektservice"
-HOME_DESCRIPTION="Gebäudereinigung für Gewerbe und Senioren in Neu-Ulm und Ulm: Büro-, Fenster-, Grund- und Bauendreinigung. Individuelles Reinigungsangebot anfragen."
+HOME_DESCRIPTION="Gebäudereinigung für Unternehmen in Neu-Ulm und Ulm: Büro-, Unterhalts-, Fenster- und Grundreinigung. Ergänzend Haushaltsreinigung für Senioren."
 REGION_TITLE="Einsatzgebiet Neu-Ulm & Ulm | Genschel Objektservice"
 REGION_DESCRIPTION="Reinigungsservice aus Neu-Ulm: Anfragen aus Ulm, der Region und einem Umkreis von bis zu 300 km. Verfügbarkeit am Einsatzort individuell klären."
 SEO={
