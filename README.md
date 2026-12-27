@@ -12,7 +12,7 @@ Dann im Browser http://localhost:8080 öffnen. Mit Ctrl+C beenden. Bitte nicht e
 
 ## Bestehendes GitHub- und Cloudflare-Projekt aktualisieren
 
-Dieses Projekt ist die hellblaue Version 5 mit bildschirmfüllendem Startseitenfoto, animiertem Kennzahlenbereich, 15 bebilderten Reinigungsarten und ausgebauter technischer und lokaler SEO. Die bestehende Cloudflare-Workers-Anwendung bleibt bestehen.
+Dieses Projekt ist die hellblaue Version 6 mit dunkelblauem unteren Startseitenbereich ab dem Reinigungsplaner, bildschirmfüllendem Startseitenfoto, animiertem Kennzahlenbereich, 15 bebilderten Reinigungsarten und ausgebauter technischer und lokaler SEO. Die bestehende Cloudflare-Workers-Anwendung bleibt bestehen.
 
 1. Im GitHub-Repository `genschel-objektservice` den Branch `main` öffnen.
 2. Unter Add file → Upload files die Ordner `public` und `tools` sowie die Dateien `README.md`, `site.json`, `SEO-Freigabe.md` und `BILDMATERIAL.md` von dieser Version auf der obersten Repository-Ebene hochladen. GitHub zeigt die geänderten Dateien und neuen Bilder an.
@@ -73,3 +73,5 @@ Der Reinigungsplaner übergibt die gewählte Kundengruppe, Leistung und Häufigk
 ## Automatische Deployments
 
 Wenn Cloudflare keine neuen Uploads übernimmt, die GitHub-App „Cloudflare Workers and Pages“ für dieses Repository freigeben. Nach der Wiederverbindung einen neuen Commit auf `main` erstellen und unter Deployments den Build prüfen.
+
+Version 6 lädt auf der Startseite `public/assets/styles-v6.css` und `public/assets/site-v6.js`, damit Browser nach dem Update nicht die alten Dateien aus ihrem Cache laden. Die Leistungsunterseiten behalten ihre bisherige Gestaltung und die bisherigen Assets.
