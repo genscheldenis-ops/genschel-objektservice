@@ -68,3 +68,8 @@ Google SEO-Grundlagen: https://developers.google.com/search/docs/fundamentals/se
 Nach Änderungen an Python- oder JSON-Dateien `python3 tools/build.py` ausführen. Die generierten HTML-Dateien in `public/` sind das tatsächlich veröffentlichte Ergebnis. Nach dem Build `python3 tools/audit.py` ausführen.
 
 Der Reinigungsplaner übergibt die gewählte Kundengruppe, Leistung und Häufigkeit lokal an das Anfrageformular. Er berechnet keine Preise und versendet keine Daten. Das Formular öffnet eine vorausgefüllte E-Mail im E-Mail-Programm des Kunden. Es sendet keine Anfrage automatisch. Funktioniert der E-Mail-Client nicht, können Kunden direkt die sichtbare Mailadresse oder Telefonnummer verwenden.
+
+
+## Automatische Deployments
+
+Wenn Cloudflare keine neuen Uploads übernimmt, die GitHub-App „Cloudflare Workers and Pages“ für dieses Repository freigeben. Nach der Wiederverbindung einen neuen Commit auf `main` erstellen und unter Deployments den Build prüfen.
