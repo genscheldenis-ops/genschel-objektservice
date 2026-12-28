@@ -41,8 +41,8 @@ def make_page(title,description,path,body,s=None,legal=False):
         social_image="/assets/hero-reinigungskraft-v5.jpg"
         img_w,img_h=1672,941
     canonical=f'<link rel="canonical" href="{E(BASE+path)}"><meta property="og:url" content="{E(BASE+path)}"><meta property="og:image" content="{E(BASE+social_image)}"><meta property="og:image:width" content="{img_w}"><meta property="og:image:height" content="{img_h}"><meta property="og:image:alt" content="Reinigung – Symbolbild"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{E(BASE+social_image)}">' if LIVE and path!="/404.html" else ""
-    style_asset="styles-v7.css" if path=="/" else "styles.css"
-    script_asset="site-v7.js" if path=="/" else "site.js"
+    style_asset="styles-v9.css" if path=="/" else "styles.css"
+    script_asset="site-v9.js" if path=="/" else "site.js"
     head=f'''<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{E(title)}</title>
 <meta name="description" content="{E(description)}"><meta name="robots" content="{"index,follow,max-image-preview:large" if indexable else "noindex,follow"}"><meta name="theme-color" content="#256bb2">
