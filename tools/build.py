@@ -25,7 +25,7 @@ def E(x): return html.escape(str(x),quote=True)
 def J(x): return json.dumps(x,ensure_ascii=False).replace("</","<\\/")
 def page_link(s):return "/leistungen/"+s["slug"]+"/"
 def brand():
-    return '<a class="brand" href="/" aria-label="Genschel Objektservice – Startseite"><span class="brand-mark" aria-hidden="true">G</span><span class="brand-text">Genschel<small>Objektservice</small></span></a>'
+    return '<a class="brand" href="/" aria-label="Genschel Objektservice – Startseite"><img src="/assets/brand-v13.png" alt="" width="192" height="192" style="width:clamp(38px,4vw,44px);height:clamp(38px,4vw,44px);flex:none" aria-hidden="true"><span class="brand-text">Genschel<small>Objektservice</small></span></a>'
 def button(label="Angebot anfragen", href="/#kontakt", mode="primary"):
     return f'<a class="button {mode}" href="{E(href)}">{E(label)} <span aria-hidden="true" class="arrow">→</span></a>'
 def header():
@@ -47,7 +47,7 @@ def make_page(title,description,path,body,s=None,legal=False):
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{E(title)}</title>
 <meta name="description" content="{E(description)}"><meta name="robots" content="{"index,follow,max-image-preview:large" if indexable else "noindex,follow"}"><meta name="theme-color" content="#256bb2">
 <meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="{E(NAME)}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(description)}">
-{canonical}<link rel="icon" type="image/png" href="/assets/favicon.png"><link rel="stylesheet" href="/assets/{style_asset}">{structured_data(BASE,CFG,SERVICES,path,title,description,s) if LIVE and not legal else ""}
+{canonical}<link rel="icon" type="image/png" sizes="192x192" href="/assets/brand-v13.png"><link rel="stylesheet" href="/assets/{style_asset}">{structured_data(BASE,CFG,SERVICES,path,title,description,s) if LIVE and not legal else ""}
 <script defer src="/assets/{script_asset}"></script></head><body{' class="home-page"' if path=="/" else ""}>{header()}<main id="main">{body}</main>{footer()}</body></html>'''
     filename=OUT/(path.lstrip("/") if path.endswith(".html") else path.strip("/")+"/index.html" if path!="/" else "index.html")
     filename.parent.mkdir(parents=True,exist_ok=True)
@@ -128,17 +128,67 @@ if LIVE:
 elif (OUT/"sitemap.xml").exists():
     (OUT/"sitemap.xml").unlink()
 (OUT/"_headers").write_text("/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n"+("" if LIVE else "  X-Robots-Tag: noindex, follow\n")+"/assets/*\n  Cache-Control: public, max-age=86400\n")
-# Small raster favicon consisting of the brand color and a simple G-shaped white mark.
-def png_chunk(t,d):return struct.pack(">I",len(d))+t+d+struct.pack(">I",zlib.crc32(t+d)&0xffffffff)
+# Original geometric brand mark: commercial buildings, light-blue facade and shine.
+# Render at 192 px with supersampling; transparent corners, no third-party dependencies.
+def png_chunk(t,d):
+    return struct.pack(">I",len(d))+t+d+struct.pack(">I",zlib.crc32(t+d)&0xffffffff)
+
+def inside_polygon(x,y,points):
+    inside=False
+    a=points[-1]
+    for b in points:
+        if (a[1]>y)!=(b[1]>y) and x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]:
+            inside=not inside
+        a=b
+    return inside
+
+NAVY=(15,54,94,255)
+WHITE=(249,253,255,255)
+SKY=(132,203,251,255)
+MID=(58,147,213,255)
+# The paired angled blue/white facades form a crisp, modern skyline.
+shapes=[
+    (WHITE,[(12,49),(12,26),(31,13),(31,49)]),
+    (SKY,[(31,13),(41,21),(41,49),(31,49)]),
+    (MID,[(41,31),(53,25),(53,49),(41,49)]),
+    (NAVY,[(17,30),(22,27),(22,33),(17,36)]),
+    (NAVY,[(24,25),(28,22),(28,28),(24,31)]),
+    (NAVY,[(17,40),(22,37),(22,43),(17,46)]),
+    (NAVY,[(24,35),(28,32),(28,38),(24,41)]),
+    (NAVY,[(35,27),(38,29),(38,35),(35,33)]),
+    (NAVY,[(35,38),(38,40),(38,46),(35,44)]),
+    (NAVY,[(45,34),(49,32),(49,38),(45,40)]),
+    (WHITE,[(12,49),(53,49),(53,52),(12,52)]),
+    (WHITE,[(49,6),(51.2,12.8),(58,15),(51.2,17.2),(49,24),(46.8,17.2),(40,15),(46.8,12.8)]),
+]
+def mark_sample(x,y):
+    # Rounded navy field gives the mark legibility over both light and dark headers.
+    if min(x,y,64-x,64-y)<1:
+        return (0,0,0,0)
+    dx=max(12-x, x-52, 0)
+    dy=max(12-y, y-52, 0)
+    if dx*dx+dy*dy>121:
+        return (0,0,0,0)
+    c=NAVY
+    for fill,poly in shapes:
+        if inside_polygon(x,y,poly):
+            c=fill
+    return c
+
+size=192
 rows=[]
-for y in range(96):
+for y in range(size):
     row=bytearray()
-    for x in range(96):
-        xx=x*2/3; yy=y*2/3
-        r=((xx-31.5)**2+(yy-31.5)**2)**.5
-        col=(37,107,178)
-        if 19<r<24 and not (xx>34 and yy<29) or 32<=xx<=52 and 29<=yy<=35 or 46<=xx<=52 and 29<=yy<=46:col=(255,255,255)
-        row.extend(col)
+    for x in range(size):
+        samples=[mark_sample((x+ox)*64/size,(y+oy)*64/size) for oy in (.125,.375,.625,.875) for ox in (.125,.375,.625,.875)]
+        alpha=sum(c[3] for c in samples)
+        if alpha:
+            row.extend([round(sum(c[i]*c[3] for c in samples)/alpha) for i in range(3)]+[round(alpha/16)])
+        else:
+            row.extend((0,0,0,0))
     rows.append(b"\x00"+row)
-(OUT/"assets"/"favicon.png").write_bytes(b"\x89PNG\r\n\x1a\n"+png_chunk(b"IHDR",struct.pack(">IIBBBBB",96,96,8,2,0,0,0))+png_chunk(b"IDAT",zlib.compress(b"".join(rows)))+png_chunk(b"IEND",b""))
+mark=b"\x89PNG\r\n\x1a\n"+png_chunk(b"IHDR",struct.pack(">IIBBBBB",size,size,8,6,0,0,0))+png_chunk(b"IDAT",zlib.compress(b"".join(rows)))+png_chunk(b"IEND",b"")
+(OUT/"assets"/"brand-v13.png").write_bytes(mark)
+# Keep the former URL compatible, while the versioned URL bypasses stale icon caches.
+(OUT/"assets"/"favicon.png").write_bytes(mark)
 print(f"Generated {len(paths)+3} HTML pages; production={'yes' if LIVE else 'noindex-preview'}")
