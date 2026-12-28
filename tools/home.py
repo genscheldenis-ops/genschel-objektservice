@@ -59,9 +59,11 @@ def homepage(button, chips, checklist, cards, faq_html, contact, services, esc, 
         <a class="hero-phone" href="tel:{esc(phone)}">Lieber persönlich? <strong>{esc(display)}</strong></a>
       </div>
     </div><div class="value-row"><div class="value"><span class="check" aria-hidden="true">✓</span>Einmalig und regelmäßig</div><div class="value"><span class="check" aria-hidden="true">✓</span>Individuell abgestimmte Leistungen</div><div class="value"><span class="check" aria-hidden="true">✓</span>Persönlicher Ansprechpartner</div></div></div>
-    <span class="hero-image-label">Symbolbild</span></section>
+    </section>
     {metrics_panel(metrics,esc)}
     <section class="section trust-section" id="vertrauen" aria-labelledby="trust-heading">
+      <figure class="trust-backdrop"><img src="/assets/praxis-hintergrund-v12.jpg" srcset="/assets/praxis-hintergrund-960-v12.jpg 960w, /assets/praxis-hintergrund-v12.jpg 1774w" sizes="100vw" width="1774" height="887" alt="Arzt und Praxismitarbeiterin im Gespräch in einer Arztpraxis (KI-generiertes Symbolbild, keine Kundenreferenz)" loading="lazy" decoding="async"></figure>
+      <div class="trust-scrim" aria-hidden="true"></div>
       <div class="container trust-grid">
         <div class="trust-copy">
           <h2 id="trust-heading">Sauberkeit, auf die Ihr Betrieb zählen kann.</h2>
@@ -85,9 +87,6 @@ def homepage(button, chips, checklist, cards, faq_html, contact, services, esc, 
             </article>
           </div>
         </div>
-        <figure class="trust-photo">
-          <img src="/assets/praxis-vertrauen-v10.jpg" srcset="/assets/praxis-vertrauen-640-v10.jpg 640w, /assets/praxis-vertrauen-v10.jpg 1200w" sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1240px) 43vw, 520px" width="1200" height="900" alt="Freundlicher älterer Arzt und eine jüngere Praxismitarbeiterin in einer hellen Arztpraxis (Symbolbild)" loading="lazy" decoding="async">
-        </figure>
       </div>
     </section>
     <section class="section service-gallery" id="leistungen"><div class="container"><div class="section-heading service-heading"><div><h2>Unsere Reinigungsleistungen</h2><p>Für Büros, Gewerbeobjekte und Hausverwaltungen – einmalig oder regelmäßig. Ergänzend bieten wir Haushaltsreinigung für Senioren an.</p></div><a href="#kontakt" class="text-link">Individuelles Angebot anfragen <span aria-hidden="true">→</span></a></div><div class="services-grid">{cards}</div><div class="gallery-foot"><a class="text-link" href="/leistungen/gebaeudereinigung/">Gebäudereinigung im Überblick <span aria-hidden="true">→</span></a></div></div></section>
