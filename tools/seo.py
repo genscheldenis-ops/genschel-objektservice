@@ -1,6 +1,7 @@
 """Meaningful on-page SEO copy and structured data for the real service area."""
 import json
 from html import escape
+from photos import page_photo
 
 HOME_TITLE="Gebäudereinigung Neu-Ulm & Ulm | Genschel Objektservice"
 HOME_DESCRIPTION="Professionelle Gebäudereinigung in Neu-Ulm und Ulm: Büroreinigung, Praxisreinigung, Unterhaltsreinigung und Fensterreinigung für Unternehmen. Angebot anfragen."
@@ -77,6 +78,9 @@ def structured_data(base, cfg, services, page, title, description, service=None)
     website={"@type":"WebSite","@id":websiteid,"url":base+"/","name":cfg["name"],"inLanguage":"de-DE","publisher":{"@id":bizid}}
     webpage={"@type":"WebPage","@id":base+page+"#webpage","url":base+page,"name":title,"description":description,
              "isPartOf":{"@id":websiteid},"inLanguage":"de-DE","about":{"@id":bizid}}
+    if page!="/":
+        image=page_photo(service["slug"] if service else "einsatzgebiet")
+        webpage["primaryImageOfPage"]={"@type":"ImageObject","url":base+image["src"],"width":image["width"],"height":image["height"]}
     graph=[org,website,webpage]
     if page!="/":
         label=service["title"] if service else "Einsatzgebiet"
@@ -88,7 +92,7 @@ def structured_data(base, cfg, services, page, title, description, service=None)
     if service:
         serviceid=base+page+"#service"
         graph.append({"@type":"Service","@id":serviceid,"name":service["title"],"serviceType":service["title"],
-          "description":service["intro"],"url":base+page,"image":base+"/assets/services/"+("treppenhausreinigung" if service["slug"]=="gebaeudereinigung" else service["slug"])+".jpg","provider":{"@id":bizid},"areaServed":areas})
+          "description":service["intro"],"url":base+page,"image":base+page_photo(service["slug"])["src"],"provider":{"@id":bizid},"areaServed":areas})
         webpage["mainEntity"]={"@id":serviceid}
     return '<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False).replace("</","<\\/")+'</script>'
 

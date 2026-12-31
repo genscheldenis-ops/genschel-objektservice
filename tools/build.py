@@ -2,7 +2,7 @@
 """Generates a lightweight, static, German-language business site."""
 import html, json, pathlib, re, struct, zlib
 from services import SERVICES, CARD_ORDER, SERVICES_BY_SLUG
-from photos import service_image, ALT
+from photos import page_photo, page_image
 from home import homepage
 from seo import SEO, HOME_TITLE, HOME_DESCRIPTION, REGION_TITLE, REGION_DESCRIPTION, make_copy, structured_data
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -35,20 +35,26 @@ def footer():
     return f'<footer class="footer"><div class="container"><div class="footer-grid"><div>{brand()}<p>Reinigung für Unternehmen und Senioren in Neu-Ulm und im Umkreis von bis zu 300 km.</p><div class="footer-links"><a href="tel:{E(PHONE)}">{E(DISPLAY)}</a><a href="mailto:{E(EMAIL)}">{E(EMAIL)}</a></div></div><div><h3>Leistungen</h3><div class="footer-links">{links}</div></div><div><h3>Kontakt &amp; Informationen</h3><div class="footer-links"><span>{E(CFG["street"])}<br>{E(CFG["postal_code"])} {E(CITY)}</span><a href="/einsatzgebiet/">Einsatzgebiet</a><a href="/#kontakt">Kontakt</a><a href="/impressum/">Impressum</a><a href="/datenschutz/">Datenschutz</a></div></div></div><div class="footer-bottom"><span>© {E(NAME)}</span><span>Bildmaterial: KI-generierte Symbolbilder</span></div></div></footer>'
 def make_page(title,description,path,body,s=None,legal=False):
     indexable = LIVE and not legal and path!="/404.html"
-    social_image="/assets/services/"+("treppenhausreinigung" if s["slug"]=="gebaeudereinigung" else s["slug"])+".jpg" if s else "/assets/reinigung-gewerbe-v2.jpg"
-    img_w,img_h=(840,630) if s else (1440,1080)
     if path=="/":
         social_image="/assets/gewerbereinigung-abend-v15.jpg"
         img_w,img_h=1672,941
-    canonical=f'<link rel="canonical" href="{E(BASE+path)}"><meta property="og:url" content="{E(BASE+path)}"><meta property="og:image" content="{E(BASE+social_image)}"><meta property="og:image:width" content="{img_w}"><meta property="og:image:height" content="{img_h}"><meta property="og:image:alt" content="Reinigung – Symbolbild"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{E(BASE+social_image)}">' if LIVE and path!="/404.html" else ""
+        img_alt="Reinigung – Symbolbild"
+    else:
+        slug=s["slug"] if s else path.strip("/").removesuffix(".html")
+        photo=page_photo(slug)
+        social_image=photo["src"]
+        img_w,img_h=photo["width"],photo["height"]
+        img_alt=photo["alt"]+" (KI-generiertes Beispielmotiv)"
+    canonical=f'<link rel="canonical" href="{E(BASE+path)}"><meta property="og:url" content="{E(BASE+path)}"><meta property="og:image" content="{E(BASE+social_image)}"><meta property="og:image:width" content="{img_w}"><meta property="og:image:height" content="{img_h}"><meta property="og:image:alt" content="{E(img_alt)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{E(BASE+social_image)}">' if LIVE and path!="/404.html" else ""
     style_asset="styles-v12.css" if path=="/" else "styles.css"
     script_asset="site-v11.js" if path=="/" else "site.js"
+    subpage_style='<link rel="stylesheet" href="/assets/subpages-v19.css">' if path!="/" else ""
     head=f'''<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{E(title)}</title>
 <meta name="description" content="{E(description)}"><meta name="robots" content="{"index,follow,max-image-preview:large" if indexable else "noindex,follow"}"><meta name="theme-color" content="#256bb2">
 <meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="{E(NAME)}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(description)}">
-{canonical}<link rel="icon" type="image/png" sizes="192x192" href="/assets/brand-v13.png"><link rel="stylesheet" href="/assets/{style_asset}"><link rel="stylesheet" href="/assets/styles-v18.css">{structured_data(BASE,CFG,SERVICES,path,title,description,s) if LIVE and not legal else ""}
-<script defer src="/assets/{script_asset}"></script></head><body{' class="home-page"' if path=="/" else ""}>{header()}<main id="main">{body}</main>{footer()}</body></html>'''
+{canonical}<link rel="icon" type="image/png" sizes="192x192" href="/assets/brand-v13.png"><link rel="stylesheet" href="/assets/{style_asset}"><link rel="stylesheet" href="/assets/styles-v18.css">{subpage_style}{structured_data(BASE,CFG,SERVICES,path,title,description,s) if LIVE and not legal else ""}
+<script defer src="/assets/{script_asset}"></script></head><body{' class="home-page"' if path=="/" else ' class="subpage"'}>{header()}<main id="main">{body}</main>{footer()}</body></html>'''
     filename=OUT/(path.lstrip("/") if path.endswith(".html") else path.strip("/")+"/index.html" if path!="/" else "index.html")
     filename.parent.mkdir(parents=True,exist_ok=True)
     filename.write_text(head,encoding="utf-8")
@@ -58,6 +64,19 @@ def checklist(items):
     return '<ul class="bullet-list">'+"".join(f'<li>{E(x)}</li>' for x in items)+"</ul>"
 def crumb(label):
     return f'<nav class="breadcrumb" aria-label="Brotkrumennavigation"><a href="/">Startseite</a><span aria-hidden="true">/</span><span aria-current="page">{E(label)}</span></nav>'
+def page_hero(slug, label, title, intro="", kicker="", actions="", compact=False, error=False):
+    mode=" page-hero--compact" if compact else " page-hero--not-found" if error else ""
+    eyebrow=f'<div class="eyebrow">{E(kicker)}</div>' if kicker else ""
+    description=f'<p>{E(intro)}</p>' if intro else ""
+    controls=f'<div class="actions">{actions}</div>' if actions else ""
+    return f'<section class="page-hero{mode}"><div class="page-hero-content">{crumb(label)}{eyebrow}<h1>{E(title)}</h1>{description}{controls}</div><figure class="page-hero-image">{page_image(slug,E)}</figure></section>'
+def legal_layout(slug, label, existing):
+    # Preserve the approved text, move only the H1 into the image header.
+    match=re.search(r'<h1>(.*?)</h1>',existing,re.S)
+    if not match:
+        raise ValueError(f"Missing legal heading for {slug}")
+    content=existing[match.end():]
+    return page_hero(slug,label,html.unescape(match.group(1)),compact=True)+'<div class="container legal">'+content
 def contact(default=None):
     options="".join(f'<option value="{E(s["title"])}"{" selected" if default==s["title"] else ""}>{E(s["title"])}</option>' for s in SERVICES)
     return f'''<section class="contact-section" id="kontakt"><div class="container contact-grid"><div><div class="eyebrow">Kontakt</div><h2>Ihre Reinigung beginnt mit einer Anfrage.</h2><p>Beschreiben Sie kurz, welche Reinigung Sie benötigen. Wir klären den Umfang und erstellen Ihnen ein individuelles Angebot.</p><div class="contact-links"><a class="contact-link" href="tel:{E(PHONE)}"><small>Telefon</small>{E(DISPLAY)}</a><a class="contact-link" href="mailto:{E(EMAIL)}"><small>E-Mail</small>{E(EMAIL)}</a><span class="contact-link"><small>Standort</small>Neu-Ulm</span></div></div><form class="contact-form" id="request-form" data-email="{E(EMAIL)}"><h3>Anfrage vorbereiten</h3><div class="form-row"><div class="field"><label for="request-name">Name / Unternehmen *</label><input id="request-name" name="Name" autocomplete="name" required></div><div class="field"><label for="request-town">PLZ / Ort *</label><input id="request-town" name="Ort" autocomplete="address-level2" required></div></div><div class="form-row"><div class="field"><label for="request-email">E-Mail *</label><input id="request-email" name="E-Mail" type="email" autocomplete="email" required></div><div class="field"><label for="request-phone">Telefon</label><input id="request-phone" name="Telefon" type="tel" autocomplete="tel"></div></div><div class="field"><label for="request-service">Gewünschte Leistung *</label><select id="request-service" name="Leistung" required><option value="">Bitte auswählen</option>{options}<option>Sonstige Anfrage</option></select></div><div class="field"><label for="request-message">Weitere Angaben</label><textarea id="request-message" name="Nachricht" placeholder="z. B. Objektfläche, Häufigkeit, gewünschter Starttermin"></textarea></div><button class="button primary" type="submit" disabled>E-Mail vorbereiten <span class="arrow" aria-hidden="true">→</span></button><p class="small">Die Angaben werden in Ihrem E-Mail-Programm geöffnet. Sie entscheiden selbst, ob Sie diese absenden. <a href="/datenschutz/">Datenschutz</a></p><p class="form-status" id="form-status" aria-live="polite"></p><noscript><p>Bitte schreiben Sie uns direkt an <a href="mailto:{E(EMAIL)}">{E(EMAIL)}</a>.</p></noscript></form></div></section>'''
@@ -114,13 +133,14 @@ for s in SERVICES:
         "containerreinigung":["bauendreinigung","unterhaltsreinigung","lagerreinigung","bueroreinigung"],
     }[s["slug"]]
     related="".join(f'<a href="{page_link(x)}">{E(x["title"])}<span aria-hidden="true">→</span></a>' for x in (SERVICES_BY_SLUG[slug] for slug in related_slugs))
-    photo=service_image(s["slug"],E,size="hero",eager=True)
-    body=f'''<section class="subhero service-subhero"><div class="container">{crumb(s["title"])}<div class="service-hero-inner"><div><div class="eyebrow">{E(s["tag"])} in Neu-Ulm und Umgebung</div><h1>{E(SEO[s["slug"]]["heading"])}</h1><p>{E(s["intro"])}</p><div class="actions">{button("Angebot anfragen","#kontakt")}{button("Telefonisch anfragen","tel:"+PHONE,"secondary")}</div></div><figure class="subhero-photo">{photo}<figcaption>Symbolbild</figcaption></figure></div></div></section>
+    hero=page_hero(s["slug"],s["title"],SEO[s["slug"]]["heading"],s["intro"],s["tag"]+" in Neu-Ulm und Umgebung",button("Angebot anfragen","#kontakt")+button("Telefonisch anfragen","tel:"+PHONE,"secondary"))
+    body=f'''{hero}
 <section class="section"><div class="container service-detail"><div><h2>Unsere Leistungen im Überblick</h2>{checklist(s["tasks"])}<p>{E(s["detail"])}</p></div><aside class="side-panel"><h3>Geeignet für</h3>{chips(s["clients"])}<div class="notice"><strong>Einsatzgebiet</strong><br>Neu-Ulm, Ulm und weitere Einsatzorte im Umkreis von bis zu 300 km nach Absprache. <a href="/einsatzgebiet/">Einsatzgebiet ansehen</a></div></aside></div></section>
 {make_copy(s["slug"],E)}
 <section class="section section-muted"><div class="container"><div class="section-heading service-heading"><h2>Weitere Reinigungsleistungen</h2><a class="text-link" href="/#leistungen">Alle Leistungen ansehen →</a></div><div class="service-links">{related}</div></div></section>{contact(s["title"])}'''
     make_page(SEO[s["slug"]]["title"],SEO[s["slug"]]["description"],page_link(s),body,s=s)
-region=f'''<section class="subhero"><div class="container">{crumb("Einsatzgebiet")}<div class="eyebrow">Gebäudereinigung aus Neu-Ulm</div><h1>Reinigungsservice in Neu-Ulm, Ulm und Umgebung</h1><p>Genschel Objektservice hat seinen Sitz in Neu-Ulm. Wir nehmen Reinigungsanfragen von Unternehmen, Hausverwaltungen und Senioren aus einem Umkreis von bis zu 300 km entgegen. Ob und in welchem Umfang ein Einsatz möglich ist, besprechen wir individuell.</p><div class="actions">{button("Einsatzort anfragen","#kontakt")}{button("Telefonisch anfragen","tel:"+PHONE,"secondary")}</div></div></section>
+region_hero=page_hero("einsatzgebiet","Einsatzgebiet","Reinigungsservice in Neu-Ulm, Ulm und Umgebung","Genschel Objektservice hat seinen Sitz in Neu-Ulm. Wir nehmen Reinigungsanfragen von Unternehmen, Hausverwaltungen und Senioren aus einem Umkreis von bis zu 300 km entgegen. Ob und in welchem Umfang ein Einsatz möglich ist, besprechen wir individuell.","Gebäudereinigung aus Neu-Ulm",button("Einsatzort anfragen","#kontakt")+button("Telefonisch anfragen","tel:"+PHONE,"secondary"))
+region=f'''{region_hero}
 <section class="section"><div class="container"><div class="section-heading"><h2>Reinigung in der Region</h2><p>Ob wir Ihren Standort bedienen können, hängt vom Objekt, dem Termin und dem Leistungsumfang ab.</p></div><div class="seo-copy-grid">
 <article class="seo-copy-block"><h3>Neu-Ulm und Landkreis Neu-Ulm</h3><p>Für Unternehmen, Immobilien, Arztpraxen und Seniorenhaushalte vereinbaren wir regelmäßige oder einmalige Reinigungsarbeiten. Nennen Sie uns Ihren konkreten Objektstandort.</p></article>
 <article class="seo-copy-block"><h3>Ulm und Alb-Donau-Kreis</h3><p>Auch für Anfragen aus Ulm und der umliegenden Region können wir die passenden Reinigungsleistungen sowie die gewünschte Häufigkeit abstimmen.</p></article>
@@ -129,7 +149,7 @@ region=f'''<section class="subhero"><div class="container">{crumb("Einsatzgebiet
 make_page(REGION_TITLE,REGION_DESCRIPTION,"/einsatzgebiet/",region)
 imprint=f'''<div class="container legal">{crumb("Impressum")}<h1>Impressum</h1>{"" if LIVE else '<div class="draft-notice">Entwurf: vor Veröffentlichung rechtlich prüfen und gegebenenfalls ergänzen.</div>'}<h2>Angaben zum Anbieter</h2><p>{E(NAME)}<br>Inhaber: {E(CFG["owner"])}<br>{E(CFG["street"])}<br>{E(CFG["postal_code"])} {E(CITY)}<br>Deutschland</p><h2>Kontakt</h2><p>Telefon: <a href="tel:{E(PHONE)}">{E(DISPLAY)}</a><br>E-Mail: <a href="mailto:{E(EMAIL)}">{E(EMAIL)}</a></p>{f'<h2>Umsatzsteuer-Identifikationsnummer</h2><p>{E(CFG["vat_id"])}</p>' if CFG["vat_id"] else ""}</div>'''
 if LIVE: imprint='<div class="container legal">'+crumb("Impressum")+(ROOT/"legal"/"impressum.html").read_text()+'</div>'
-make_page("Impressum | Genschel Objektservice","Anbieterinformationen und Kontakt von Genschel Objektservice in Neu-Ulm.","/impressum/",imprint,legal=True)
+make_page("Impressum | Genschel Objektservice","Anbieterinformationen und Kontakt von Genschel Objektservice in Neu-Ulm.","/impressum/",legal_layout("impressum","Impressum",imprint),legal=True)
 privacy=f'''<div class="container legal">{crumb("Datenschutz")}<h1>Datenschutzhinweise</h1>{"" if LIVE else '<div class="draft-notice">Entwurf: tatsächliche Hosting-Konfiguration, Verträge, Speicherdauer und alle Pflichtinformationen vor Veröffentlichung rechtlich prüfen.</div>'}
 <h2>1. Verantwortlicher</h2><p>{E(NAME)}<br>{E(CFG["owner"])}<br>{E(CFG["street"])}<br>{E(CFG["postal_code"])} {E(CITY)}<br>E-Mail: <a href="mailto:{E(EMAIL)}">{E(EMAIL)}</a><br>Telefon: <a href="tel:{E(PHONE)}">{E(DISPLAY)}</a></p>
 <h2>2. Bereitstellung der Website</h2><p>Die Website ist für ein statisches Hosting über Cloudflare Workers vorgesehen. Beim Abruf der Website können technisch erforderliche Zugriffsdaten, insbesondere IP-Adresse, Zeitpunkt, angeforderte Inhalte und Browserinformationen, durch den Hosting-Anbieter verarbeitet werden. Die Verarbeitung dient der Bereitstellung und Sicherheit der Website. Angaben zum eingesetzten Anbieter, möglichen Übermittlungen, Vertragsgrundlagen und Löschfristen müssen anhand der tatsächlichen Konfiguration abschließend ergänzt werden.</p>
@@ -139,8 +159,8 @@ privacy=f'''<div class="container legal">{crumb("Datenschutz")}<h1>Datenschutzhi
 <h2>6. Ihre Rechte</h2><p>Nach Maßgabe der gesetzlichen Voraussetzungen haben Sie insbesondere Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren. Soweit eine Verarbeitung auf Ihrer Einwilligung beruht, können Sie diese für die Zukunft widerrufen.</p>
 </div>'''
 if LIVE: privacy='<div class="container legal">'+crumb("Datenschutz")+(ROOT/"legal"/"datenschutz.html").read_text()+'</div>'
-make_page("Datenschutz | Genschel Objektservice","Datenschutzhinweise für die Website von Genschel Objektservice.","/datenschutz/",privacy,legal=True)
-make_page("Seite nicht gefunden | Genschel Objektservice","Die aufgerufene Seite wurde nicht gefunden.","/404.html",f'<section class="section"><div class="container"><h1>Seite nicht gefunden</h1><p style="margin-top:16px">Hier geht es zurück zu unseren Reinigungsleistungen.</p><div class="actions">{button("Zur Startseite","/")}</div></div></section>',legal=True)
+make_page("Datenschutz | Genschel Objektservice","Datenschutzhinweise für die Website von Genschel Objektservice.","/datenschutz/",legal_layout("datenschutz","Datenschutz",privacy),legal=True)
+make_page("Seite nicht gefunden | Genschel Objektservice","Die aufgerufene Seite wurde nicht gefunden.","/404.html",page_hero("404","Seite nicht gefunden","Seite nicht gefunden","Hier geht es zurück zu unseren Reinigungsleistungen.",actions=button("Zur Startseite","/"),error=True),legal=True)
 # Keep robots permissive so search engines can see the page-level noindex during preview.
 (OUT/"robots.txt").write_text("User-agent: *\nAllow: /\n"+(f"Sitemap: {BASE}/sitemap.xml\n" if LIVE else "# Entwurf: noindex in allen HTML-Seiten; Sitemap folgt bei Freigabe.\n"))
 paths=["/","/einsatzgebiet/"]+[page_link(s) for s in SERVICES]
