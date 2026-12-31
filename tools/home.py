@@ -50,8 +50,8 @@ def metrics_panel(metrics, esc):
 def homepage(button, chips, checklist, cards, faq_html, contact, services, esc, display, phone, metrics, email):
     return f'''<section class="hero hero-full hero-architecture" aria-label="Qualität überzeugt">
       <figure class="hero-backdrop">
-        <picture><source media="(max-width: 700px)" srcset="/assets/gewerbereinigung-abend-mobil-v14.jpg" width="1086" height="1448">
-        <img src="/assets/gewerbereinigung-abend-v14.jpg" srcset="/assets/gewerbereinigung-abend-960-v14.jpg 960w, /assets/gewerbereinigung-abend-v14.jpg 1672w" sizes="100vw" width="1672" height="941" alt="Modernes Büro- und Praxisgebäude in der Abenddämmerung mit Reinigungskräften bei der Büro-, Praxis- und Fensterreinigung (KI-generiertes Motiv)" fetchpriority="high"></picture>
+        <picture><source media="(max-width: 700px)" srcset="/assets/gewerbereinigung-abend-mobil-v15.jpg" width="1086" height="1448">
+        <img src="/assets/gewerbereinigung-abend-v15.jpg" srcset="/assets/gewerbereinigung-abend-960-v15.jpg 960w, /assets/gewerbereinigung-abend-v15.jpg 1672w" sizes="100vw" width="1672" height="941" alt="Modernes Büro- und Praxisgebäude in der Abenddämmerung mit zwei Reinigungskräften bei der Büro- und Fensterreinigung im Obergeschoss (KI-generiertes Motiv)" fetchpriority="high"></picture>
       </figure>
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="container hero-inner hero-architecture-inner">
@@ -66,7 +66,7 @@ def homepage(button, chips, checklist, cards, faq_html, contact, services, esc, 
     </section>
     {metrics_panel(metrics,esc)}
     <section class="section trust-section" id="vertrauen" aria-labelledby="trust-heading">
-      <figure class="trust-backdrop"><img src="/assets/praxis-hintergrund-v12.jpg" srcset="/assets/praxis-hintergrund-960-v12.jpg 960w, /assets/praxis-hintergrund-v12.jpg 1774w" sizes="100vw" width="1774" height="887" alt="Arzt und Praxismitarbeiterin im Gespräch in einer Arztpraxis (KI-generiertes Symbolbild, keine Kundenreferenz)" loading="lazy" decoding="async"></figure>
+      <figure class="trust-backdrop"><img src="/assets/architektur-lobby-v15.jpg" srcset="/assets/architektur-lobby-960-v15.jpg 960w, /assets/architektur-lobby-v15.jpg 1774w" sizes="100vw" width="1774" height="887" alt="Minimalistische, gepflegte Architektur mit hellem Naturstein, Glas und Tageslicht (KI-generiertes Symbolbild)" loading="lazy" decoding="async"></figure>
       <div class="trust-scrim" aria-hidden="true"></div>
       <div class="container trust-grid">
         <div class="trust-copy">
