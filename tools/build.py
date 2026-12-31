@@ -47,7 +47,7 @@ def make_page(title,description,path,body,s=None,legal=False):
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{E(title)}</title>
 <meta name="description" content="{E(description)}"><meta name="robots" content="{"index,follow,max-image-preview:large" if indexable else "noindex,follow"}"><meta name="theme-color" content="#256bb2">
 <meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="{E(NAME)}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(description)}">
-{canonical}<link rel="icon" type="image/png" sizes="192x192" href="/assets/brand-v13.png"><link rel="stylesheet" href="/assets/{style_asset}"><link rel="stylesheet" href="/assets/styles-v15.css">{structured_data(BASE,CFG,SERVICES,path,title,description,s) if LIVE and not legal else ""}
+{canonical}<link rel="icon" type="image/png" sizes="192x192" href="/assets/brand-v13.png"><link rel="stylesheet" href="/assets/{style_asset}"><link rel="stylesheet" href="/assets/styles-v15-1.css">{structured_data(BASE,CFG,SERVICES,path,title,description,s) if LIVE and not legal else ""}
 <script defer src="/assets/{script_asset}"></script></head><body{' class="home-page"' if path=="/" else ""}>{header()}<main id="main">{body}</main>{footer()}</body></html>'''
     filename=OUT/(path.lstrip("/") if path.endswith(".html") else path.strip("/")+"/index.html" if path!="/" else "index.html")
     filename.parent.mkdir(parents=True,exist_ok=True)
