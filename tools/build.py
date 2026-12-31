@@ -47,7 +47,7 @@ def make_page(title,description,path,body,s=None,legal=False):
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{E(title)}</title>
 <meta name="description" content="{E(description)}"><meta name="robots" content="{"index,follow,max-image-preview:large" if indexable else "noindex,follow"}"><meta name="theme-color" content="#256bb2">
 <meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="{E(NAME)}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(description)}">
-{canonical}<link rel="icon" type="image/png" sizes="192x192" href="/assets/brand-v13.png"><link rel="stylesheet" href="/assets/{style_asset}"><link rel="stylesheet" href="/assets/styles-v15-1.css">{structured_data(BASE,CFG,SERVICES,path,title,description,s) if LIVE and not legal else ""}
+{canonical}<link rel="icon" type="image/png" sizes="192x192" href="/assets/brand-v13.png"><link rel="stylesheet" href="/assets/{style_asset}"><link rel="stylesheet" href="/assets/styles-v16.css">{structured_data(BASE,CFG,SERVICES,path,title,description,s) if LIVE and not legal else ""}
 <script defer src="/assets/{script_asset}"></script></head><body{' class="home-page"' if path=="/" else ""}>{header()}<main id="main">{body}</main>{footer()}</body></html>'''
     filename=OUT/(path.lstrip("/") if path.endswith(".html") else path.strip("/")+"/index.html" if path!="/" else "index.html")
     filename.parent.mkdir(parents=True,exist_ok=True)
@@ -61,7 +61,29 @@ def crumb(label):
 def contact(default=None):
     options="".join(f'<option value="{E(s["title"])}"{" selected" if default==s["title"] else ""}>{E(s["title"])}</option>' for s in SERVICES)
     return f'''<section class="contact-section" id="kontakt"><div class="container contact-grid"><div><div class="eyebrow">Kontakt</div><h2>Ihre Reinigung beginnt mit einer Anfrage.</h2><p>Beschreiben Sie kurz, welche Reinigung Sie benötigen. Wir klären den Umfang und erstellen Ihnen ein individuelles Angebot.</p><div class="contact-links"><a class="contact-link" href="tel:{E(PHONE)}"><small>Telefon</small>{E(DISPLAY)}</a><a class="contact-link" href="mailto:{E(EMAIL)}"><small>E-Mail</small>{E(EMAIL)}</a><span class="contact-link"><small>Standort</small>Neu-Ulm</span></div></div><form class="contact-form" id="request-form" data-email="{E(EMAIL)}"><h3>Anfrage vorbereiten</h3><div class="form-row"><div class="field"><label for="request-name">Name / Unternehmen *</label><input id="request-name" name="Name" autocomplete="name" required></div><div class="field"><label for="request-town">PLZ / Ort *</label><input id="request-town" name="Ort" autocomplete="address-level2" required></div></div><div class="form-row"><div class="field"><label for="request-email">E-Mail *</label><input id="request-email" name="E-Mail" type="email" autocomplete="email" required></div><div class="field"><label for="request-phone">Telefon</label><input id="request-phone" name="Telefon" type="tel" autocomplete="tel"></div></div><div class="field"><label for="request-service">Gewünschte Leistung *</label><select id="request-service" name="Leistung" required><option value="">Bitte auswählen</option>{options}<option>Sonstige Anfrage</option></select></div><div class="field"><label for="request-message">Weitere Angaben</label><textarea id="request-message" name="Nachricht" placeholder="z. B. Objektfläche, Häufigkeit, gewünschter Starttermin"></textarea></div><button class="button primary" type="submit" disabled>E-Mail vorbereiten <span class="arrow" aria-hidden="true">→</span></button><p class="small">Die Angaben werden in Ihrem E-Mail-Programm geöffnet. Sie entscheiden selbst, ob Sie diese absenden. <a href="/datenschutz/">Datenschutz</a></p><p class="form-status" id="form-status" aria-live="polite"></p><noscript><p>Bitte schreiben Sie uns direkt an <a href="mailto:{E(EMAIL)}">{E(EMAIL)}</a>.</p></noscript></form></div></section>'''
-cards="".join(f'<article class="service-card photo-card"><div class="service-photo">{service_image(s["slug"],E)}</div><div class="service-card-content"><h3><a href="{page_link(s)}">{E(s["title"])}</a></h3><p>{E(s["short"])}</p><span class="service-arrow" aria-hidden="true">→</span></div></article>' for s in (SERVICES_BY_SLUG[slug] for slug in CARD_ORDER))
+groups = [
+    ("Unterhalts- & Gewerbereinigung",
+     "Gepflegte Arbeitsplätze und ein einladendes Umfeld für Mitarbeitende, Kunden und Patienten. Wir reinigen Ihre Geschäftsräume regelmäßig und abgestimmt auf Ihren Betrieb.",
+     "leistung-gewerbe-v16.jpg", "Gepflegtes, modernes Büro mit sauberem Boden und aufgeräumtem Besprechungsbereich",
+     [("unterhaltsreinigung","Unterhaltsreinigung"),("bueroreinigung","Büroreinigung"),("praxisreinigung","Praxisreinigung"),("treppenhausreinigung","Treppenhausreinigung"),("fitnessstudioreinigung","Fitnessstudioreinigung"),("verkaufsflaechenreinigung","Verkaufsflächenreinigung")]),
+    ("Glas- & Fensterreinigung",
+     "Klare Sicht und ein gepflegter erster Eindruck: Wir reinigen Fenster, Rahmen, Schaufenster und geeignete Glasflächen.",
+     "leistung-glas-v16.jpg", "Klare, saubere bodentiefe Fenster mit Blick auf einen begrünten Innenhof",
+     [("glasreinigung","Details zur Glas- und Fensterreinigung")]),
+    ("Grund-, Bau- & Objektreinigung",
+     "Gründliche Reinigung bei erhöhtem Reinigungsbedarf, nach Bauarbeiten oder vor einer Übergabe – auch für Hallen und andere Gewerbeflächen.",
+     "leistung-grund-v16.jpg", "Sauberer, bezugsfertiger Empfangsbereich mit gepflegtem Steinboden",
+     [("grundreinigung","Grundreinigung"),("bauendreinigung","Bauendreinigung"),("teppichreinigung","Teppich- und Polsterreinigung"),("lagerreinigung","Lager- und Hallenreinigung"),("parkhausreinigung","Parkhausreinigung"),("containerreinigung","Containerreinigung"),("ferienwohnungsreinigung","Übergabereinigung")]),
+    ("Haushaltsreinigung für Senioren",
+     "Ein gepflegtes Zuhause, in dem Sie sich wohlfühlen können. Wir unterstützen Seniorinnen und Senioren bei der Reinigung von Böden, Küche, Bad und Wohnräumen.",
+     "leistung-senioren-v16.jpg", "Sauberes, gemütliches und helles Wohnzimmer mit gepflegten Oberflächen",
+     [("seniorenreinigung","Details zur Haushaltsreinigung")]),
+]
+def premium_service(group):
+    title,description,photo,alt,links=group
+    link_list="".join(f'<li><a href="{page_link(SERVICES_BY_SLUG[slug])}">{E(label)} <span aria-hidden="true">→</span></a></li>' for slug,label in links)
+    return f'<article class="premium-service"><figure class="premium-service-image"><img src="/assets/{E(photo)}" alt="{E(alt)} (KI-generiertes Beispielmotiv)" width="1200" height="800" loading="lazy" decoding="async"></figure><div class="premium-service-copy"><h3>{E(title)}</h3><p>{E(description)}</p><ul class="premium-service-links">{link_list}</ul></div></article>'
+cards="".join(premium_service(group) for group in groups)
 faq=[
     ("In welchem Gebiet bieten Sie Reinigungen an?","Unser Standort ist Neu-Ulm. Wir nehmen Anfragen aus einem Umkreis von bis zu 300 km entgegen. Ob und wann wir Ihren Standort bedienen können, klären wir individuell."),
     ("Kann ich eine regelmäßige oder nur einmalige Reinigung buchen?","Beides ist möglich. Der gewünschte Umfang, die Reinigungsintervalle und die Termine werden vorab mit Ihnen abgestimmt."),
