@@ -3,7 +3,7 @@ import json
 from html import escape
 
 HOME_TITLE="Gebäudereinigung Neu-Ulm & Ulm | Genschel Objektservice"
-HOME_DESCRIPTION="Gebäudereinigung für Unternehmen in Neu-Ulm und Ulm: Büro-, Unterhalts-, Fenster- und Grundreinigung. Ergänzend Haushaltsreinigung für Senioren."
+HOME_DESCRIPTION="Professionelle Gebäudereinigung in Neu-Ulm und Ulm: Büroreinigung, Praxisreinigung, Unterhaltsreinigung und Fensterreinigung für Unternehmen. Angebot anfragen."
 REGION_TITLE="Einsatzgebiet Neu-Ulm & Ulm | Genschel Objektservice"
 REGION_DESCRIPTION="Reinigungsservice aus Neu-Ulm: Anfragen aus Ulm, der Region und einem Umkreis von bis zu 300 km. Verfügbarkeit am Einsatzort individuell klären."
 SEO={
@@ -69,7 +69,7 @@ def structured_data(base, cfg, services, page, title, description, service=None)
     areas=[{"@type":"City","name":"Neu-Ulm"},{"@type":"City","name":"Ulm"},"Neu-Ulm und Umgebung; Anfragen aus einem Umkreis von bis zu 300 km nach Absprache"]
     org={"@type":"LocalBusiness","@id":bizid,"name":cfg["name"],"url":base+"/",
          "logo":{"@type":"ImageObject","url":base+"/assets/brand-v13.png","contentUrl":base+"/assets/brand-v13.png","width":192,"height":192},
-         "image":[base+"/assets/hero-reinigungskraft-v5.jpg",base+"/assets/reinigung-gewerbe-v2.jpg",base+"/assets/reinigung-senioren-v2.jpg"],
+         "image":[base+"/assets/gewerbereinigung-abend-v14.jpg",base+"/assets/reinigung-gewerbe-v2.jpg",base+"/assets/reinigung-senioren-v2.jpg"],
          "telephone":cfg["phone_international"],"email":cfg["email"],
          "address":{"@type":"PostalAddress","streetAddress":cfg["street"],"postalCode":cfg["postal_code"],"addressLocality":cfg["city"],"addressCountry":"DE"},
          "areaServed":areas,"description":"Gebäude-, Gewerbe- und Haushaltsreinigung für Senioren in Neu-Ulm und Ulm, weitere Einsatzorte nach Absprache.",

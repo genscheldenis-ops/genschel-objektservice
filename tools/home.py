@@ -47,18 +47,22 @@ def metrics_panel(metrics, esc):
         items.append(f'<div class="metric"><div class="metric-number" aria-hidden="true"><span class="count-up" data-count="{value}">{value}</span><span class="metric-unit">{suffix}</span></div><div class="metric-label"><span class="visually-hidden">{value}{suffix} </span>{label}</div></div>')
     return '<section class="metrics-section" aria-label="Genschel Objektservice in Zahlen"><div class="container"><div class="metrics-grid">'+''.join(items)+'</div></div></section>'
 
-def homepage(button, chips, checklist, cards, faq_html, contact, services, esc, display, phone, metrics):
-    return f'''<section class="hero hero-full">
-      <figure class="hero-backdrop"><img src="/assets/hero-reinigungskraft-v5.jpg" srcset="/assets/hero-reinigungskraft-720.jpg 720w, /assets/hero-reinigungskraft-1280.jpg 1280w, /assets/hero-reinigungskraft-v5.jpg 1672w" sizes="100vw" width="1672" height="941" alt="Reinigungskraft wischt mit einem blauen Mikrofasertuch eine Arbeitsfläche im Büro (Symbolbild)" fetchpriority="high"></figure>
+def homepage(button, chips, checklist, cards, faq_html, contact, services, esc, display, phone, metrics, email):
+    return f'''<section class="hero hero-full hero-architecture" aria-label="Qualität überzeugt">
+      <figure class="hero-backdrop">
+        <picture><source media="(max-width: 700px)" srcset="/assets/gewerbereinigung-abend-mobil-v14.jpg" width="1086" height="1448">
+        <img src="/assets/gewerbereinigung-abend-v14.jpg" srcset="/assets/gewerbereinigung-abend-960-v14.jpg 960w, /assets/gewerbereinigung-abend-v14.jpg 1672w" sizes="100vw" width="1672" height="941" alt="Modernes Büro- und Praxisgebäude in der Abenddämmerung mit Reinigungskräften bei der Büro-, Praxis- und Fensterreinigung (KI-generiertes Motiv)" fetchpriority="high"></picture>
+      </figure>
       <div class="hero-scrim" aria-hidden="true"></div>
-      <div class="container hero-inner"><div class="hero-grid">
-      <div class="hero-copy"><div class="eyebrow">Gebäudereinigung in Neu-Ulm &amp; Ulm</div>
-        <h1>Professionelle<br class="desktop-break"> Reinigung für<br class="desktop-break"> <span>Unternehmen.</span></h1>
-        <p class="intro">Genschel Objektservice ist auf die Reinigung von Büros, Gewerbeobjekten und Unternehmen in Neu-Ulm, Ulm und Umgebung spezialisiert. Ergänzend reinigen wir Seniorenhaushalte.</p>
-        <div class="actions">{button("Gewerbereinigung planen","#reinigungsplaner")}{button("Leistungen ansehen","#leistungen","secondary")}</div>
-        <a class="hero-phone" href="tel:{esc(phone)}">Lieber persönlich? <strong>{esc(display)}</strong></a>
+      <div class="container hero-inner hero-architecture-inner">
+        <div class="hero-architecture-bottom">
+          <p class="hero-slogan">Qualität überzeugt.</p>
+          <div class="hero-contact" aria-label="Direkter Kontakt">
+            <a href="tel:{esc(phone)}"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 2l-1.3 1.3a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2-.6l3 .5a2 2 0 0 1 2 2.3Z"/></svg></span>{esc(display)}</a>
+            <a href="mailto:{esc(email)}"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>{esc(email)}</a>
+          </div>
+        </div>
       </div>
-    </div><div class="value-row"><div class="value"><span class="check" aria-hidden="true">✓</span>Einmalig und regelmäßig</div><div class="value"><span class="check" aria-hidden="true">✓</span>Individuell abgestimmte Leistungen</div><div class="value"><span class="check" aria-hidden="true">✓</span>Persönlicher Ansprechpartner</div></div></div>
     </section>
     {metrics_panel(metrics,esc)}
     <section class="section trust-section" id="vertrauen" aria-labelledby="trust-heading">
@@ -66,8 +70,9 @@ def homepage(button, chips, checklist, cards, faq_html, contact, services, esc, 
       <div class="trust-scrim" aria-hidden="true"></div>
       <div class="container trust-grid">
         <div class="trust-copy">
-          <h2 id="trust-heading">Sauberkeit, auf die Ihr Betrieb zählen kann.</h2>
-          <p class="trust-intro">Genschel Objektservice ist Ihr Partner für professionelle Gebäudereinigung in Neu-Ulm, Ulm und Umgebung. Für Büros, Praxen und Gewerbeobjekte stimmen wir die Reinigung auf Ihren Arbeitsalltag ab – damit Sie sich auf Ihr Kerngeschäft konzentrieren können.</p>
+          <h1 id="trust-heading">Professionelle Gebäudereinigung in Neu-Ulm und Ulm</h1>
+          <p class="trust-intro">Genschel Objektservice ist Ihre Reinigungsfirma für Unternehmen, Arztpraxen und Gewerbeobjekte in Neu-Ulm, Ulm und Umgebung. Mit unserem eigenen Reinigungsteam sorgen wir für gepflegte Arbeitsplätze, saubere Geschäftsräume und ein angenehmes Umfeld für Ihre Kunden, Patienten und Mitarbeitenden.</p>
+          <p class="trust-intro trust-secondary">Ob <a href="/leistungen/bueroreinigung/">Büroreinigung</a>, <a href="/leistungen/praxisreinigung/">Praxisreinigung</a>, regelmäßige <a href="/leistungen/unterhaltsreinigung/">Unterhaltsreinigung</a>, <a href="/leistungen/glasreinigung/">Glas- und Fensterreinigung</a> oder Grund- und Bauendreinigung: Wir stimmen den Leistungsumfang und die Termine auf Ihren Betrieb ab. Unser Anspruch ist Ihre Zufriedenheit – durch Sorgfalt, Verlässlichkeit und einen persönlichen Service. Auch Anfragen im Umkreis von bis zu 300 km nehmen wir nach Absprache entgegen.</p>
           <div class="trust-benefits">
             <article class="trust-benefit">
               <span class="trust-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 7.9 7.5 9.5 4.3-1.6 7.5-5 7.5-9.5V6L12 3Z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg></span>

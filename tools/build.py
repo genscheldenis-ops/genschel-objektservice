@@ -38,7 +38,7 @@ def make_page(title,description,path,body,s=None,legal=False):
     social_image="/assets/services/"+("treppenhausreinigung" if s["slug"]=="gebaeudereinigung" else s["slug"])+".jpg" if s else "/assets/reinigung-gewerbe-v2.jpg"
     img_w,img_h=(840,630) if s else (1440,1080)
     if path=="/":
-        social_image="/assets/hero-reinigungskraft-v5.jpg"
+        social_image="/assets/gewerbereinigung-abend-v14.jpg"
         img_w,img_h=1672,941
     canonical=f'<link rel="canonical" href="{E(BASE+path)}"><meta property="og:url" content="{E(BASE+path)}"><meta property="og:image" content="{E(BASE+social_image)}"><meta property="og:image:width" content="{img_w}"><meta property="og:image:height" content="{img_h}"><meta property="og:image:alt" content="Reinigung – Symbolbild"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{E(BASE+social_image)}">' if LIVE and path!="/404.html" else ""
     style_asset="styles-v12.css" if path=="/" else "styles.css"
@@ -47,7 +47,7 @@ def make_page(title,description,path,body,s=None,legal=False):
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{E(title)}</title>
 <meta name="description" content="{E(description)}"><meta name="robots" content="{"index,follow,max-image-preview:large" if indexable else "noindex,follow"}"><meta name="theme-color" content="#256bb2">
 <meta property="og:type" content="website"><meta property="og:locale" content="de_DE"><meta property="og:site_name" content="{E(NAME)}"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(description)}">
-{canonical}<link rel="icon" type="image/png" sizes="192x192" href="/assets/brand-v13.png"><link rel="stylesheet" href="/assets/{style_asset}">{structured_data(BASE,CFG,SERVICES,path,title,description,s) if LIVE and not legal else ""}
+{canonical}<link rel="icon" type="image/png" sizes="192x192" href="/assets/brand-v13.png"><link rel="stylesheet" href="/assets/{style_asset}"><link rel="stylesheet" href="/assets/styles-v14.css">{structured_data(BASE,CFG,SERVICES,path,title,description,s) if LIVE and not legal else ""}
 <script defer src="/assets/{script_asset}"></script></head><body{' class="home-page"' if path=="/" else ""}>{header()}<main id="main">{body}</main>{footer()}</body></html>'''
     filename=OUT/(path.lstrip("/") if path.endswith(".html") else path.strip("/")+"/index.html" if path!="/" else "index.html")
     filename.parent.mkdir(parents=True,exist_ok=True)
@@ -70,7 +70,7 @@ faq=[
     ("Übernehmen Sie auch Spezialreinigungen?","Nein. Wir konzentrieren uns auf allgemeine Gebäude-, Gewerbe- und Haushaltsreinigung. Spezialverfahren, Gefahrstoffreinigung und Sanierungsarbeiten gehören nicht zu unserem Angebot."),
 ]
 faq_html="".join(f'<details><summary>{E(q)}</summary><p>{E(a)}</p></details>' for q,a in faq)
-home=homepage(button,chips,checklist,cards,faq_html,contact,SERVICES,E,DISPLAY,PHONE,CFG["metrics"])
+home=homepage(button,chips,checklist,cards,faq_html,contact,SERVICES,E,DISPLAY,PHONE,CFG["metrics"],EMAIL)
 make_page(HOME_TITLE,HOME_DESCRIPTION,"/",home)
 for s in SERVICES:
     related_slugs = {
