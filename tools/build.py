@@ -25,7 +25,7 @@ def E(x): return html.escape(str(x),quote=True)
 def J(x): return json.dumps(x,ensure_ascii=False).replace("</","<\\/")
 def page_link(s):return "/leistungen/"+s["slug"]+"/"
 def brand():
-    return '<a class="brand" href="/" aria-label="Genschel Objektservice – Startseite"><img class="brand-logo-v21" src="/assets/logo-v21.png" alt="Genschel Objektservice" width="1086" height="312"></a>'
+    return '<a class="brand" href="/" aria-label="Genschel Objektservice – Startseite"><img class="brand-logo-v21" src="/assets/logo-v21.png" alt="Genschel Objektservice" width="1086" height="312" style="width:clamp(124px,12vw,150px)"></a>'
 def button(label="Angebot anfragen", href="/#kontakt", mode="primary"):
     return f'<a class="button {mode}" href="{E(href)}">{E(label)} <span aria-hidden="true" class="arrow">→</span></a>'
 def header():
