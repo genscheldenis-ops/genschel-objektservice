@@ -1,0 +1,18 @@
+/* V21: approved Genschel brand mark and wordmark. Keep layout and colors intact. */
+.brand .brand-logo-v21 {
+  display:block;
+  width:clamp(154px,17vw,208px);
+  height:auto;
+  flex:none;
+  mix-blend-mode:multiply;
+}
+/* Reverse the original light-background artwork on dark surfaces. */
+.home-page .site-header:not(.header-scrolled) .brand-logo-v21,
+.home-page .site-header.header-dark .brand-logo-v21,
+.footer .brand-logo-v21 {
+  filter:invert(1) hue-rotate(180deg);
+  mix-blend-mode:screen;
+}
+@media (max-width:790px) {
+  .brand .brand-logo-v21 { width:clamp(147px,44vw,188px); }
+}
