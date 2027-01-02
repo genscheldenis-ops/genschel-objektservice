@@ -45,7 +45,7 @@ def metrics_panel(metrics, esc):
         suffix=esc(m["suffix"])
         label=esc(m["label"])
         items.append(f'<div class="metric" style="border-color:rgba(64,110,148,.24)"><div class="metric-number" aria-hidden="true"><span class="count-up" data-count="{value}">{value}</span><span class="metric-unit">{suffix}</span></div><div class="metric-label"><span class="visually-hidden">{value}{suffix} </span>{label}</div></div>')
-    return '<section class="metrics-section" aria-label="Genschel Objektservice in Zahlen" style="background:#d2e3ef;border-color:#c5d9e8"><div class="container"><div class="metrics-grid">'+''.join(items)+'</div></div></section>'
+    return '<section class="metrics-section" aria-label="Genschel Objektservice in Zahlen" style="background:#edf5fa;border-color:#e0edf5"><div class="container"><div class="metrics-grid">'+''.join(items)+'</div></div></section>'
 
 def homepage(button, chips, checklist, cards, faq_html, contact, services, esc, display, phone, metrics, email):
     return f'''<section class="hero hero-full hero-architecture" aria-label="Qualität überzeugt">
