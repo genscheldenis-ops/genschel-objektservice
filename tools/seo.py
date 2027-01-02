@@ -69,7 +69,7 @@ def structured_data(base, cfg, services, page, title, description, service=None)
     websiteid=base+"/#website"
     areas=[{"@type":"City","name":"Neu-Ulm"},{"@type":"City","name":"Ulm"},"Neu-Ulm und Umgebung; Anfragen aus einem Umkreis von bis zu 300 km nach Absprache"]
     org={"@type":"LocalBusiness","@id":bizid,"name":cfg["name"],"url":base+"/",
-         "logo":{"@type":"ImageObject","url":base+"/assets/brand-v13.png","contentUrl":base+"/assets/brand-v13.png","width":192,"height":192},
+         "logo":{"@type":"ImageObject","url":base+"/assets/favicon.png","contentUrl":base+"/assets/favicon.png","width":192,"height":192},
          "image":[base+"/assets/gewerbereinigung-abend-v15.jpg",base+"/assets/reinigung-gewerbe-v2.jpg",base+"/assets/reinigung-senioren-v2.jpg"],
          "telephone":cfg["phone_international"],"email":cfg["email"],
          "address":{"@type":"PostalAddress","streetAddress":cfg["street"],"postalCode":cfg["postal_code"],"addressLocality":cfg["city"],"addressCountry":"DE"},
