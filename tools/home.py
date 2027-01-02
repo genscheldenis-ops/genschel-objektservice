@@ -66,7 +66,7 @@ def homepage(button, chips, checklist, cards, faq_html, contact, services, esc, 
     </section>
     {metrics_panel(metrics,esc)}
     <section class="section trust-section" id="vertrauen" aria-labelledby="trust-heading">
-      <figure class="trust-backdrop"><img src="/assets/architektur-lobby-v15.jpg" srcset="/assets/architektur-lobby-960-v15.jpg 960w, /assets/architektur-lobby-v15.jpg 1774w" sizes="100vw" width="1774" height="887" alt="Minimalistische, gepflegte Architektur mit hellem Naturstein, Glas und Tageslicht (KI-generiertes Symbolbild)" loading="lazy" decoding="async"></figure>
+      <figure class="trust-backdrop"><img src="/assets/einsatzgebiet-v19.jpg" srcset="/assets/einsatzgebiet-v19-750.jpg 750w, /assets/einsatzgebiet-v19.jpg 1500w" sizes="100vw" width="1500" height="1000" alt="Stadtansicht inspiriert von Ulm und Neu-Ulm mit Donau und Münster (KI-generiertes Symbolbild)" loading="lazy" decoding="async"></figure>
       <div class="trust-scrim" aria-hidden="true"></div>
       <div class="container trust-grid">
         <div class="trust-copy">
